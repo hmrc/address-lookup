@@ -1,6 +1,6 @@
 import uk.gov.hmrc.DefaultBuildSettings
 
-ThisBuild / scalaVersion := "3.3.6"
+ThisBuild / scalaVersion := "3.3.7"
 ThisBuild / majorVersion := 4
 
 lazy val microservice = Project("address-lookup", file("."))
@@ -23,6 +23,7 @@ lazy val microservice = Project("address-lookup", file("."))
     retrieveManaged := true
   )
   .settings(PlayKeys.playDefaultPort := 9022)
+  .settings(CodeCoverageSettings.settings *)
 
 lazy val it = project.in(file("it"))
   .enablePlugins(play.sbt.PlayScala)
